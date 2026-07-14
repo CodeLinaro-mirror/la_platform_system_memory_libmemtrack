@@ -24,13 +24,13 @@
 
 #include <android-base/file.h>
 #include <android-base/parseint.h>
-#include <android-base/stringprintf.h>
+#include <android-base/strings.h>
 #include <memtrack/memtrack.h>
 
 #define DIV_ROUND_UP(x, y) (((x) + (y)-1) / (y))
 
 static void getprocname(pid_t pid, std::string* name) {
-    std::string fname = ::android::base::StringPrintf("/proc/%d/cmdline", pid);
+    std::string fname = ::android::base::StrCat("/proc/", std::to_string(pid), "/cmdline");
     if (!::android::base::ReadFileToString(fname, name)) {
         fprintf(stderr, "Failed to read cmdline from: %s\n", fname.c_str());
         *name = "<unknown>";
